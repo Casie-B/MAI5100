@@ -87,12 +87,53 @@ def depthFirstSearch(problem: SearchProblem):
     print("Start's successors:", problem.getSuccessors(problem.getStartState()))
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.Stack()                             #using a stack for DFS
+    frontier.push((problem.getStartState(), []))        #put start state on stack with an empty list to store actions
+    nodesSearched = set()                               #the set of nodes I already searched 
 
+    #if stack is not empty, pop the curent state and record path for how we got there
+    while not frontier.isEmpty():
+        state, actions = frontier.pop()       
+
+        #if this is the goal state, retun list of actions that got us here (path) else continue and add this node to list of searched nodes
+        if problem.isGoalState(state):
+            return actions
+        if state in nodesSearched:
+            continue
+        nodesSearched.add(state)
+
+        #for all possible states we can go to next, check if it was already searhched, if not push it and its list of actions
+        for nextState, action, stepCost in problem.getSuccessors(state):
+            if nextState not in nodesSearched:
+                newActions = actions + [action]  #to create a new list of ations instead of writting over the old one
+                frontier.push((nextState, newActions))
+    return []
+
+#same algorithm for BFS except the frontire srtucture is a queue instead of a stack
 def breadthFirstSearch(problem: SearchProblem):
     """Search the shallowest nodes in the search tree first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.Queue()                             
+    frontier.push((problem.getStartState(), []))        
+    nodesSearched = set()                               
+
+    #if stack is not empty, pop the curent state and record path for how we got there
+    while not frontier.isEmpty():
+        state, actions = frontier.pop()       
+
+        #if this is the goal state, retun list of actions that got us here (path) else continue and add this node to list of searched nodes
+        if problem.isGoalState(state):
+            return actions
+        if state in nodesSearched:
+            continue
+        nodesSearched.add(state)
+
+        #for all possible states we can go to next, check if it was already searhched, if not push it and its list of actions
+        for nextState, action, stepCost in problem.getSuccessors(state):
+            if nextState not in nodesSearched:
+                newActions = actions + [action]  #to create a new list of ations instead of writting over the old one
+                frontier.push((nextState, newActions))
+    return []
 
 def uniformCostSearch(problem: SearchProblem):
     """Search the node of least total cost first."""
