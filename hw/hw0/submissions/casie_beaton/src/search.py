@@ -135,10 +135,32 @@ def breadthFirstSearch(problem: SearchProblem):
                 frontier.push((nextState, newActions))
     return []
 
+#UCS is the same as BFS except we add a cost to each step and use a priority queue instead of a simple queue
 def uniformCostSearch(problem: SearchProblem):
     """Search the node of least total cost first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.PriorityQueue()                             
+    frontier.push((problem.getStartState(), [], 0), 0)        #priority queue needs a cost to order priority so we add this to the BFS code
+    nodesSearched = set()                           
+
+    #loop to test for goal, mark nodes as searched,= and adding new states remain the same as BFS except we add cost to each node
+    while not frontier.isEmpty():
+        state, actions, cost = frontier.pop()       
+
+        #if this is the goal state, retun list of actions that got us here (path) else continue and add this node to list of searched nodes
+        if problem.isGoalState(state):
+            return actions
+        if state in nodesSearched:
+            continue
+        nodesSearched.add(state)
+
+        #for all possible states we can go to next, check if it was already searhched, if not push it, its list of actions and cost
+        for nextState, action, stepCost in problem.getSuccessors(state):
+            if nextState not in nodesSearched:
+                newActions = actions + [action]         #to create a new list of ations instead of writting over the old one
+                newCost = cost + stepCost               #add the cost of the new step to the existing cost 
+                frontier.push((nextState, newActions, newCost), newCost)
+    return []
 
 def nullHeuristic(state, problem=None):
     """
@@ -150,7 +172,28 @@ def nullHeuristic(state, problem=None):
 def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
     """Search the node that has the lowest combined cost and heuristic first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.PriorityQueue()                             
+    frontier.push((problem.getStartState(), [], 0), heuristic(problem.getStartState(), problem))       #A* a;so needs a cost so we keep this from the UCS code, but we also add the heuristic value to get to each node
+    nodesSearched = set()                               
+
+    #loop to test for goal, mark node as searched, and adding new states remain the same as UCS
+    while not frontier.isEmpty():
+        state, actions, cost = frontier.pop()       
+
+        #if this is the goal state, retun list of actions that got us here (path) else continue and add this node to list of searched nodes
+        if problem.isGoalState(state):
+            return actions
+        if state in nodesSearched:
+            continue
+        nodesSearched.add(state)
+
+        #for all possible states we can go to next, check if it was already searhched, if not push it and its list of actions
+        for nextState, action, stepCost in problem.getSuccessors(state):
+            if nextState not in nodesSearched:
+                newActions = actions + [action]                                                                 #to create a new list of ations instead of writting over the old one
+                newCost = cost + stepCost                                                                       #add the cost of the new step to the existing cost 
+                frontier.push((nextState, newActions, newCost), newCost + heuristic(nextState, problem))        #priority is cost so far plus estimated hueristic value cost to next node so we add hueristic value here too
+    return []
 
 
 # Abbreviations
