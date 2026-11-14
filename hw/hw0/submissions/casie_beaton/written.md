@@ -10,22 +10,105 @@
 ### B1. State spaces and uninformed search
 
 1.
-2.
-3.
-4.
+2. BFS: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 
+   Depth-limited, limit 3: 1, 2, 4, 8, 9, 5, 10, 11 
+   Iterative deepening:
+        when limit is 0: 1 
+        when limit is 1: 1, 2, 3 
+        when limit is 2: 1, 2, 4, 5, 3, 6, 7 
+        when limit is 3: 1, 2, 4, 8, 9, 5, 10, 11 
+3. Bidirectional search would work very well for this problem because every node has exactly one parent. so a forward search starts at 1 and branches into two children while a backward search starts at 11 and follows its parent up at each step. The branching factor for forward would therefore be 2 and for backward the branching factor is 1. 
+
+4. Steps to solution without a search:
+    a. convert goal state value (g) to binary, dropping the first 1
+    b. next let every remaining bit represent a direcion (0 for left and 1 for right)
+    c. this resulting sequence gives the directions for the solution path
+    E.g. where goal(g) = 11
+         11 = 1011 (in binary) 
+            = 011  (dropping the leading 1)
+        011 = left, right, right
+
+   In algirithm form: 
+    ```
+    SOLVE(g):
+        bits ← BINARY(g)                # e.g. 11 → "1011"
+        bits ← bits without first bit   # "011"
+        path ← empty list
+        for each bit b in bits:
+            if b = 0: append Left to path
+            else:     append Right to path
+        return path
+    ```
+    This demonstrates that a good problem formulation can eliminate the need for searching since we can use the mathematical structure of the problem to calculate the solution  
 
 ### B2. Problem formulation and heuristics
 
-1.
-2.
-3.
-4.
+1. A state says which square each of the n (distinguishable) vehicles occupies, and no two may share a square. SO placing vehicles one at a time gives: 
+                n² * (n²−1) * (n²−2) ··· (n²−n+1) = (n²)! / (n²−n)!  approx. n2n for large n  
+E.g.
+    n = 3 gives 9 * 8 * 7 = 504 states 
+
+2. Each vehicle has five possible actions: up, down, left, right or stay in place. Since all n vehicles can act simultaneously, the maximum branching factor is b(n) = 5^n
+
+3.The Manhattan distance measures the number of horizontal and vertical squares a vehicle must travel to reach its destination. It starts at (x, y) and its target is (n − i + 1, n). a single vehicle moves at most one square per step, so each step reduces the Manhattan distance by at most 1. That means it needs at least:
+                                            hi(x, y) = |x − (n−i+1)| + |y − n|
+
+4. Which heuristics are admissible for moving all vehicles:
+   a. SUM: Not Admissible. the cost is counted in time steps, and all vehicles move together in one step. E.g. if each vehicle is one square below its goal, all of them can move up in a single step, so the true cost is still 1. The sum heuristic adds up work done at the same time as if it were done one after another, so it overestimates the number of moves required. 
+
+   b. MAX: Not Admissible: max is essentially saying the slowest vehicle needs at least h_max steps. But that only works if every vehicle moves at most 1 square per step. But a hop moves a vehicle 2 squares in one step, so a vehicle can beat its own Manhattan distance also makign this inadmissible.
+
+   c. MIN: Admissible. To show how:
+                    
+      Let the work (W) be the total number of squares moved by all vehicles over the whole solution. Every vehicle must cover at least its own Manhattan distance, so 
+                        
+                        W ≥ Σ hi ≥ n * min hi
+      
+      In one step, the total squares moved across all vehicles is at most n. An ordinary move covers 1 square and a stay covers 0. A hop covers 2, but it needs a vehicle that stays (0), and each staying vehicle can be hopped over by at most one vehicle. So every 2 is paired with a 0, and the average stays ≤ 1 per vehicle. Therefore the number of steps is 
+                        
+                        ≥ W / n ≥ min hi
 
 ### B3. Proofs about heuristics
 
-1.
-2.
-3.
+1. A heuristic is consistent when the estimated cost of reaching the goal from a node is no greater than the cost of moving to the next node plus the estimated cost from that next node to the goal. We are also told that the heuristic value at the goal is zero because we have already reached our destination. To prove that a heuristic is admissible, we need to show that it never overestimates the actual cheapest cost of reaching the goal. Imagine travelling from a starting node to the goal through several other nodes. Because the heuristic is consistent, its estimated cost at each node cannot be greater than the cost of moving to the next node plus the estimated cost from there. We can apply this rule repeatedly along the entire path until we reach the goal. Since the heuristic value at the goal is zero, what remains is that the heuristic estimate at the starting node cannot be greater than the total actual cost of travelling along that path. This is true for every possible path to the goal, including the cheapest path. Therefore, the heuristic can never overestimate the actual optimal cost. Hence, a consistent heuristic with a value of zero at the goal is admissible.
+
+   **Proof in equations form (from GPT):**
+
+   Consider a path from n to the goal:
+                        n=n_0,n_1,\ldots,n_k=goal
+   By consistency:
+                        h(n_0)\leq c(n_0,n_1)+h(n_1)
+
+   Applying consistency repeatedly:
+                        
+                        h(n_0)\leq c(n_0,n_1)+c(n_1,n_2)+\cdots+c(n_{k-1},n_k)+h(n_k)
+
+  Since the heuristic at the goal is zero:
+                        
+                        h(n)\leq\sum_{i=0}^{k-1}c(n_i,n_{i+1})
+
+  This applies to every path to the goal, including the optimal path. Therefore:
+
+                        h(n)\leq h^*(n)
+
+Hence, a consistent heuristic with \(h(goal)=0\) is admissible.
+   
+2. Max is admissible because for any n: h1(n) ≤ h*(n) and h2(n) ≤ h*(n) 
+   Max(h1(n), h2(n)) equals one of those two values so it is also ≤ h*(n)
+
+   Sum is not admissible because the two heuristics may account for the same cost and end up counting it twice. Counter example for this:
+   E.g. The optimal cost from the start to the goal is 5
+            
+            h_1(n)=5
+            h_2(n)=5
+
+   Both heuristics are individually admissible because neither exceeds the actual optimal cost. However:
+
+            h(n)=5+5=10
+   Since:
+            10>5
+
+   The combined heuristic overestimates the actual cost
 
 ### B4. Hand trace: Bartica to Ituni
 
@@ -124,3 +207,6 @@ List every use of generative AI for this homework, excluding the Part D experime
 | Claude Code (Claude Opus 5.5) | 2026-11-12: Asked Claude to confirm my `CornersProblem` passes. | **Code review** Claude ran the Q5 autograder (3/3) and `mediumCorners` with BFS (cost 106, 2448 nodes expanded, Pacman won), then read through `getStartState`, `isGoalState` and `getSuccessors`. It pointed out that algorithm ran with more nodes expanded than necessary. I didnt adjust this since pacman won and the autograder scored me 3/3 with the code as is |
 | Claude Code (Claude Opus 5.5) | 2026-11-12: Asked why Pacman gets stuck in the bottom-right corner for Q6 and why `cornersHeuristic` only scores 2/3. | **Debugging and conceptual explanation** Claude ran the Q6 autograder and `AStarCornersAgent` on `tinyCorners`, `mediumCorners` and `bigCorners`. Pacman won on all three, so the stuck run could not be reproduced. It explained that the lost point is because the heuristic expands 1357 nodes on `mediumCorners`, above the 1200-node threshold for full credit, and that the max Manhattan distance to one remaining corner ignores the cost of reaching the other remaining corners.|
 | Claude Code (Claude Opus 5.5) | 2026-11-12: Shared the command I ran for Q6 (no `-l` layout). | **Debugging** Claude reran the command and explained that without `-l`, `pacman.py` uses the default `mediumClassic` layout, which has ghosts and food outside the corners. Pacman follows the corners path, then stops with food left, and the game only ends when a ghost catches him. It suggested adding `-l mediumCorners` which I did and got a sucessful run |
+| Claude Code (Claude Opus 5.5) | 2026-11-14: Asked Claude to convert my written steps for B1.4 into simple pseudocode. | **Assistance** Claude rewrote my three steps (convert g to binary, drop the leading 1, map 0 to Left and 1 to Right) as the `SOLVE(g)` pseudocode block under B1.4. Claude changed it from wprds into pseudocode |
+| Claude Code (Claude Opus 5.5) | 2026-11-14: Asked Claude to explain B2.2, B2.3 and B2.4. | **Explanation** Claude explained why 5^n is an upper bound on the branching factor (walls, collisions and hops change the exact count), what makes a single-vehicle heuristic admissible when a lone vehicle moves one square per step, and how to reason about sum, max and min for all n vehicles: vehicles move simultaneously, and a hop lets a vehicle cover 2 squares in one step while another stays put.|
+| Chat GPT | 2026-11-12: Asked GPT to write the equations for my B3.1 proof below my explanation because I dont understand the mathematical sybols and equations but I understand and wrote the logic. | **Writing equations for proof** GPT wrote the "Proof in equations" block under B3.1, following my written argument: the consistency inequality, applying it along a path to the goal, substituting the inequalities into each other, using h(goal) = 0 to get h(n) ≤ path cost, and concluding h(n) ≤ h*(n). It also added the case where no path to the goal exists. this was more confusing to me so i asked GPT instead and used|
