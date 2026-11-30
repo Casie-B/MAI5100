@@ -85,12 +85,10 @@ class GuyanaRouteProblem(search.SearchProblem):
         self._expanded = 0  # do not change; used for analysis and grading
 
     def getStartState(self):
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return self.start
 
     def isGoalState(self, state):
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return state == self.goal
 
     def getSuccessors(self, state):
         """
@@ -99,16 +97,32 @@ class GuyanaRouteProblem(search.SearchProblem):
         cost depends on self.costMode.
         """
         self._expanded += 1  # do not change
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        successors = []
+        for neighbor, km, hours, isFerry in self.roadMap.roads[state]:
+            stepCost = km if self.costMode == "km" else hours
+            successors.append((neighbor, neighbor, stepCost))
+        return successors
 
     def getCostOfActions(self, actions):
         """
         Total cost of following `actions` (a list of town names) from the start.
         Return 999999 if any step is not a road.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        if actions is None:
+            return 999999
+        town = self.start
+        total = 0
+        for nextTown in actions:
+            road = None
+            for neighbor, km, hours, isFerry in self.roadMap.roads[town]:
+                if neighbor == nextTown:
+                    road = (km, hours)
+                    break
+            if road is None:
+                return 999999
+            total += road[0] if self.costMode == "km" else road[1]
+            town = nextTown
+        return total
 
 
 def straightLineHeuristic(state, problem):
@@ -121,8 +135,20 @@ def straightLineHeuristic(state, problem):
     Think about the fastest any vehicle could possibly travel in this network,
     and justify your choice in your written answers.
     """
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+_MAX_SPEED = {}
+
+def maxSpeedKmh(roadMap):
+    if id(roadMap) not in _MAX_SPEED:
+        _MAX_SPEED[id(roadMap)] = max(km / hours
+            for town in roadMap.roads
+            for neighbor, km, hours, isFerry in roadMap.roads[town])
+    return _MAX_SPEED[id(roadMap)]
+
+def straightLineHeuristic(state, problem):
+    distance = haversineKm(problem.roadMap.coords[state], problem.roadMap.coords[problem.goal])
+    if problem.costMode == "km":
+        return distance
+    return distance / maxSpeedKmh(problem.roadMap)
 
 
 def runExperiment(start, goal, costMode="km"):
@@ -155,8 +181,25 @@ def greedySearch(problem, heuristic):
     Greedy best-first search: always expand the node with the lowest h(n).
     Graph search (keep a set of expanded states).
     """
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.PriorityQueue()
+    start = problem.getStartState()
+    frontier.push((start, []), heuristic(start, problem))
+    expanded = set()
+
+    while not frontier.isEmpty():
+        state, actions = frontier.pop()
+
+        if problem.isGoalState(state):
+            return actions
+        if state in expanded:
+            continue
+        expanded.add(state)
+
+        for nextState, action, stepCost in problem.getSuccessors(state):
+            if nextState not in expanded:
+                frontier.push((nextState, actions + [action]), heuristic(nextState, problem))
+
+    return []
 
 
 if __name__ == "__main__":

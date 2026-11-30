@@ -17,7 +17,7 @@
         when limit is 1: 1, 2, 3 
         when limit is 2: 1, 2, 4, 5, 3, 6, 7 
         when limit is 3: 1, 2, 4, 8, 9, 5, 10, 11 
-3. Bidirectional search would work very well for this problem because every node has exactly one parent. so a forward search starts at 1 and branches into two children while a backward search starts at 11 and follows its parent up at each step. The branching factor for forward would therefore be 2 and for backward the branching factor is 1. 
+3. Bidirectional search would work very well for this problem because every node has exactly one parent. so a forward search starts at 1 and branches into two children while a backward search starts at 11 and follows its parent up at each step. The branching factor for forward would then be 2 and for backward the branching factor is 1. 
 
 4. Steps to solution without a search:
     a. convert goal state value (g) to binary, dropping the first 1
@@ -70,7 +70,7 @@ E.g.
 
 ### B3. Proofs about heuristics
 
-1. A heuristic is consistent when the estimated cost of reaching the goal from a node is no greater than the cost of moving to the next node plus the estimated cost from that next node to the goal. We are also told that the heuristic value at the goal is zero because we have already reached our destination. To prove that a heuristic is admissible, we need to show that it never overestimates the actual cheapest cost of reaching the goal. Imagine travelling from a starting node to the goal through several other nodes. Because the heuristic is consistent, its estimated cost at each node cannot be greater than the cost of moving to the next node plus the estimated cost from there. We can apply this rule repeatedly along the entire path until we reach the goal. Since the heuristic value at the goal is zero, what remains is that the heuristic estimate at the starting node cannot be greater than the total actual cost of travelling along that path. This is true for every possible path to the goal, including the cheapest path. Therefore, the heuristic can never overestimate the actual optimal cost. Hence, a consistent heuristic with a value of zero at the goal is admissible.
+1. A heuristic is consistent when the estimated cost of reaching the goal from a node is no greater than the cost of moving to the next node plus the estimated cost from that next node to the goal. We are also told that the heuristic value at the goal is zero because we have already reached our destination. To prove that a heuristic is admissible, we need to show that it never overestimates the actual cheapest cost of reaching the goal. Imagine travelling from a starting node to the goal through several other nodes. Because the heuristic is consistent, its estimated cost at each node cannot be greater than the cost of moving to the next node plus the estimated cost from there. We can apply this rule repeatedly along the entire path until we reach the goal. Since the heuristic value at the goal is zero, what remains is that the heuristic estimate at the starting node cannot be greater than the total actual cost of travelling along that path. This is true for every possible path to the goal, including the cheapest path. Therefore the heuristic can never overestimate the actual optimal cost. Hence, a consistent heuristic with a value of zero at the goal is admissible.
 
    **Proof in equations form (from GPT):**
 
@@ -109,6 +109,31 @@ Hence, a consistent heuristic with \(h(goal)=0\) is admissible.
             10>5
 
    The combined heuristic overestimates the actual cost
+
+3. Lets imagine that there is a node on the cheapest possible path to the goal that has not yet been explored and call this node n. Because our heuristic h is admissible it never overestimates the remaining cost. Therefore the estimated cost from this node to the goal cannot be greater than the actual cheapest remaining cost. If we add the cost already travelled to the estimated remaining cost, the result cannot be greater than the total cost of the optimal solution.
+
+                                    h(n^*)\leq h^*(n^*) and g(n^*)+h(n^*)\leq C^*
+
+
+Weighted A* multiplies the heuristic estimate by a weight greater than 1. This makes the estimated remaining cost larger, but we can still show that the weighted evaluation value cannot exceed the weight multiplied by the optimal solution cost.
+
+                                    f(n^*)=g(n^*)+wh(n^*)
+                                    f(n^*)\leq w[g(n^*)+h(n^*)]
+
+Weighted A* always selects the node with the lowest evaluation value from the available nodes.
+
+                                    f(n^*)\leq wC^*
+
+Eventually, it selects the goal. At the goal, the heuristic is zero because there is no remaining distance to travel. So the evaluation value at the goal is simply the actual cost of the solution found = C
+
+                                    f(goal)=g(goal)=C
+
+Since the goal was selected before any other available node with a lower evaluation value its cost cannot be greater than the evaluation value of the node on the optimal path
+                                    C\leq f(n^*)\leq wC^*
+
+                                    C\leq wC^*
+
+Why would someone accept a suboptimal answer: a user may prefer a faster solution over spending additional computational resources searching for the optimal solution. E.g. in real-time navigation or emergency response, finding a reasonably good route quickly may be more valuable than spending additional time finding the absolute shortest route.
 
 ### B4. Hand trace: Bartica to Ituni
 
@@ -209,4 +234,8 @@ List every use of generative AI for this homework, excluding the Part D experime
 | Claude Code (Claude Opus 5.5) | 2026-11-12: Shared the command I ran for Q6 (no `-l` layout). | **Debugging** Claude reran the command and explained that without `-l`, `pacman.py` uses the default `mediumClassic` layout, which has ghosts and food outside the corners. Pacman follows the corners path, then stops with food left, and the game only ends when a ghost catches him. It suggested adding `-l mediumCorners` which I did and got a sucessful run |
 | Claude Code (Claude Opus 5.5) | 2026-11-14: Asked Claude to convert my written steps for B1.4 into simple pseudocode. | **Assistance** Claude rewrote my three steps (convert g to binary, drop the leading 1, map 0 to Left and 1 to Right) as the `SOLVE(g)` pseudocode block under B1.4. Claude changed it from wprds into pseudocode |
 | Claude Code (Claude Opus 5.5) | 2026-11-14: Asked Claude to explain B2.2, B2.3 and B2.4. | **Explanation** Claude explained why 5^n is an upper bound on the branching factor (walls, collisions and hops change the exact count), what makes a single-vehicle heuristic admissible when a lone vehicle moves one square per step, and how to reason about sum, max and min for all n vehicles: vehicles move simultaneously, and a hop lets a vehicle cover 2 squares in one step while another stays put.|
-| Chat GPT | 2026-11-12: Asked GPT to write the equations for my B3.1 proof below my explanation because I dont understand the mathematical sybols and equations but I understand and wrote the logic. | **Writing equations for proof** GPT wrote the "Proof in equations" block under B3.1, following my written argument: the consistency inequality, applying it along a path to the goal, substituting the inequalities into each other, using h(goal) = 0 to get h(n) ≤ path cost, and concluding h(n) ≤ h*(n). It also added the case where no path to the goal exists. this was more confusing to me so i asked GPT instead and used|
+| Chat GPT | 2026-11-29: Asked GPT to write the equations for my B3.1 proof below my explanation because I dont understand the mathematical sybols and equations but I understand and wrote the logic. | **Writing equations for proof** GPT wrote the "Proof in equations" block under B3.1, following my written argument.|
+| Chat GPT | 2026-11-29: Asked GPT to write the mathematical equations for all word proofs for question B3 2 and B3 3 | **Writing equations for proof** GPT wrote the mathematical equations that accompany the written proofs for question B3 2 and B3 3 |
+| Claude Code (Claude Opus 5.5) | 2026-11-29: Asked why Q9 scores 0/4. | **Debugging** Claude ran the Q9 tests individually and explained that Q9 is all-or-nothing (4 points only if every test passes) and that the greedy tests call `straightLineHeuristic`, which still had `util.raiseNotDefined()`. It pointed out four bugs: `getSuccessors` puts the current `state` as the successor instead of the neighbor, and uses km for both cost modes; the `if road is None` check and the cost update in `getCostOfActions` are indented inside the inner loop, so it returns 999999; and `greedySearch` uses the step cost as the priority instead of the heuristic, with no set of expanded states.|
+| Claude Code (Claude Opus 5.5) | 2026-11-29: Asked Claude to fix the bugs it found in `GuyanaRouteProblem` and `greedySearch`. | **Code (Claude modified my code)** In `guyanaRoutes.py`, Claude changed `GuyanaRouteProblem.getSuccessors` to return `(neighbor, neighbor, stepCost)` instead of `(state, neighbor, stepCost)` and to use `hours` as the step cost in hours mode. It dedented the `if road is None` check and the cost/town update in `getCostOfActions` out of the inner loop. In `greedySearch` it changed the priority from `stepCost` to `heuristic(nextState, problem)` and added a set of expanded states (skip a state that was already expanded and don't push expanded successors). The greedy tests still need `straightLineHeuristic` which is not yet implemented.|
+| Claude Code (Claude Opus 5.5) | 2026-11-29: Asked Claude to implement `straightLineHeuristic` | **Code (Claude wrote code)** claude implemented the full `straightLineHeuristic` used in guyanaroutes.py|
