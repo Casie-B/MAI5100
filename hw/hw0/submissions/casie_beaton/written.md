@@ -166,26 +166,64 @@ Why A* expanded fewer (or not fewer) nodes than UCS:
 Paste the final lines of `python autograder.py --no-graphics`:
 
 ```
+Finished at 23:05:04
+
+Provisional grades
+==================
+Question q1: 3/3 
+Question q2: 3/3 
+Question q3: 3/3 
+Question q4: 3/3 
+Question q5: 3/3 
+Question q6: 2/3 
+Question q7: 5/4 
+Question q8: 0/3 
+Question q9: 4/4 
+Question q10: 4/4 
+------------------
+Total: 30/33
+
+Your grades are NOT yet registered.  To register your grades, make sure
+to follow your instructor's guidelines to receive credit on your project.
 ```
 
 ### Heuristic for the "hours" cost mode
 
-Explain the speed you divide by and why it guarantees admissibility:
+Explain the speed you divide by and why it guarantees admissibility: 
 
 ### C3.1 Results table
 
 | Start → Goal | Mode | Algorithm | Cost | Expanded | ms | Route |
 |---|---|---|---|---|---|---|
-| | | BFS | | | | |
-| | | DFS | | | | |
-| | | UCS | | | | |
-| | | Greedy | | | | |
-| | | A* | | | | |
+| Georgetown → Lethem | km | BFS | 555.6 | 20 | 0.10 | Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | km | DFS | 573.8 | 20 | 0.07 | Georgetown → Timehri → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | km | UCS | 555.6 | 20 | 0.10 | Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | km | Greedy | 573.8 | 6 | 0.13 | Georgetown → Timehri → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | km | A* | 555.6 | 16 | 0.16 | Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Charity → Corriverton | hours | BFS | 9.5 | 20 | 0.09 | Charity → Anna Regina → Parika → Vreed en Hoop → Georgetown → Ogle → Mahaica → Rosignol → New Amsterdam → Corriverton |
+| Charity → Corriverton | hours | DFS | 26.6 | 15 | 0.07 | Charity → Anna Regina → Parika → Bartica → Mahdia → Linden → Soesdyke → Mahaica → Rosignol → New Amsterdam → Corriverton |
+| Charity → Corriverton | hours | UCS | 9.5 | 13 | 0.08 | Charity → Anna Regina → Parika → Vreed en Hoop → Georgetown → Ogle → Mahaica → Rosignol → New Amsterdam → Corriverton |
+| Charity → Corriverton | hours | Greedy | 10.9 | 10 | 0.18 | Charity → Anna Regina → Parika → Vreed en Hoop → Georgetown → Timehri → Soesdyke → Mahaica → Rosignol → New Amsterdam → Corriverton |
+| Charity → Corriverton | hours | A* | 9.5 | 12 | 0.15 | Charity → Anna Regina → Parika → Vreed en Hoop → Georgetown → Ogle → Mahaica → Rosignol → New Amsterdam → Corriverton |
+| Georgetown → Lethem | hours | BFS | 13.1 | 20 | 0.09 | Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | hours | DFS | 13.5 | 20 | 0.10 | Georgetown → Timehri → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | hours | UCS | 13.1 | 20 | 0.22 | Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | hours | Greedy | 13.5 | 6 | 0.26 | Georgetown → Timehri → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Georgetown → Lethem | hours | A* | 13.1 | 20 | 0.21 | Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem |
+| Parika → Bartica | hours | BFS | 4.5 | 3 | 0.05 | Parika → Bartica |
+| Parika → Bartica | hours | DFS | 4.5 | 1 | 0.02 | Parika → Bartica |
+| Parika → Bartica | hours | UCS | 4.5 | 13 | 0.08 | Parika → Bartica |
+| Parika → Bartica | hours | Greedy | 4.5 | 1 | 0.09 | Parika → Bartica |
+| Parika → Bartica | hours | A* | 4.5 | 10 | 0.18 | Parika → Bartica |
 
 ### C3.2 Analysis
 
-### C3.3 Formulation critique
 
+### C3.3 Formulation critique
+Things real travel in Guyana depends on that this model ignores:
+a. Ferry schedules: ferry boats run on schedules in Guyana, so the actual time to cross depends on when you arrive and whether to miss or have to wait on the next boat. The model treats every crossing as a fixed 4–5 hours whenever you turn up which would not work realistically.
+
+b. Rainy weather road conditions: the Linden – Lethem road in guyana is made of dirt so in the rainy season traversing it becomes very slow or sometimes completely impassable for some vehicles so the same road can take twice as long or be closed altogether.
 ---
 
 ## Part D: Search vs. LLMs
@@ -195,12 +233,148 @@ Explain the speed you divide by and why it guarantees admissibility:
 For each instance: model and version, exact prompt, full response.
 
 #### Instance 1
+| Model and Version | Exact Prompt | Full Response |
+| ChatGPT-6 | Here is a road network in Guyana. Every road is two-way. Each line gives a road, its length in km, its 
+travel time in hours, and whether it includes a ferry crossing.
+Georgetown - Ogle: 7.0 km, 0.21 hours
+Ogle - Mahaica: 33.0 km, 0.68 hours
+Mahaica - Rosignol: 65.6 km, 1.05 hours
+Rosignol - New Amsterdam: 12.5 km, 0.24 hours
+New Amsterdam - Corriverton: 74.2 km, 1.18 hours
+Georgetown - Diamond: 13.0 km, 0.28 hours
+Diamond - Soesdyke: 21.1 km, 0.39 hours
+Soesdyke - Timehri: 8.5 km, 0.23 hours
+Soesdyke - Linden: 75.3 km, 1.05 hours
+Georgetown - Vreed en Hoop: 15.5 km, 0.26 hours
+Vreed en Hoop - Parika: 30.9 km, 0.48 hours
+Parika - Anna Regina: 58.1 km, 5.01 hours (ferry)
+Anna Regina - Charity: 25.2 km, 0.41 hours
+Linden - Ituni: 65.8 km, 1.67 hours
+Ituni - Kwakwani: 41.6 km, 1.17 hours (ferry)
+Linden - Kurupukari: 226.8 km, 5.66 hours
+Kurupukari - Annai: 102.5 km, 2.71 hours (ferry)
+Annai - Lethem: 116.9 km, 2.96 hours
+Linden - Mahdia: 195.5 km, 5.00 hours (ferry)
+Mahdia - Bartica: 265.8 km, 6.90 hours (ferry)
+Parika - Bartica: 235.2 km, 4.53 hours (ferry)
+Ogle - Diamond: 14.5 km, 0.36 hours
+Georgetown - Timehri: 43.8 km, 0.87 hours
+Linden - Kwakwani: 107.2 km, 2.83 hours (ferry)
+Mahaica - Soesdyke: 69.1 km, 1.20 hours
+Using ONLY these roads, find the route from Georgetown → Lethem 
+with the smallest total distance in km. List every town on the route in order, and give the total km.| The shortest-distance route from Georgetown to Lethem is:
+1. Georgetown → Diamond: 13.0 km
+2. Diamond → Soesdyke: 21.1 km
+3. Soesdyke → Linden: 75.3 km
+4. Linden → Kurupukari: 226.8 km
+5. Kurupukari → Annai: 102.5 km
+6. Annai → Lethem: 116.9 km
+Total distance:
+\[
+13.0+21.1+75.3+226.8+102.5+116.9
+=\boxed{555.6\text{ km}}
+\]
+Shortest route: Georgetown → Diamond → Soesdyke → Linden → Kurupukari → Annai → Lethem.
+
+This route uses only the roads provided and accounts for distance, not travel time.|
 
 #### Instance 2
+| Model and Version | Exact Prompt | Full Response |
+|ChatGPT-6  |Here is a road network in Guyana. Every road is two-way. Each line gives a road, its length in km, its 
+travel time in hours, and whether it includes a ferry crossing.
+Georgetown - Ogle: 7.0 km, 0.21 hours
+Ogle - Mahaica: 33.0 km, 0.68 hours
+Mahaica - Rosignol: 65.6 km, 1.05 hours
+Rosignol - New Amsterdam: 12.5 km, 0.24 hours
+New Amsterdam - Corriverton: 74.2 km, 1.18 hours
+Georgetown - Diamond: 13.0 km, 0.28 hours
+Diamond - Soesdyke: 21.1 km, 0.39 hours
+Soesdyke - Timehri: 8.5 km, 0.23 hours
+Soesdyke - Linden: 75.3 km, 1.05 hours
+Georgetown - Vreed en Hoop: 15.5 km, 0.26 hours
+Vreed en Hoop - Parika: 30.9 km, 0.48 hours
+Parika - Anna Regina: 58.1 km, 5.01 hours (ferry)
+Anna Regina - Charity: 25.2 km, 0.41 hours
+Linden - Ituni: 65.8 km, 1.67 hours
+Ituni - Kwakwani: 41.6 km, 1.17 hours (ferry)
+Linden - Kurupukari: 226.8 km, 5.66 hours
+Kurupukari - Annai: 102.5 km, 2.71 hours (ferry)
+Annai - Lethem: 116.9 km, 2.96 hours
+Linden - Mahdia: 195.5 km, 5.00 hours (ferry)
+Mahdia - Bartica: 265.8 km, 6.90 hours (ferry)
+Parika - Bartica: 235.2 km, 4.53 hours (ferry)
+Ogle - Diamond: 14.5 km, 0.36 hours
+Georgetown - Timehri: 43.8 km, 0.87 hours
+Linden - Kwakwani: 107.2 km, 2.83 hours (ferry)
+Mahaica - Soesdyke: 69.1 km, 1.20 hours
+Using ONLY these roads, find the route from Charity → Corriverton 
+with the smallest total distance in km. List every town on the route in order and give the total hours.  |The shortest-distance route from Charity to Corriverton is:
+
+Charity → Anna Regina → Parika → Vreed en Hoop → Georgetown → Ogle → Mahaica → Rosignol → New Amsterdam → Corriverton
+Road	Distance (km)	Time (hours)
+Charity – Anna Regina	25.2	0.41
+Anna Regina – Parika	58.1	5.01
+Parika – Vreed en Hoop	30.9	0.48
+Vreed en Hoop – Georgetown	15.5	0.26
+Georgetown – Ogle	7.0	0.21
+Ogle – Mahaica	33.0	0.68
+Mahaica – Rosignol	65.6	1.05
+Rosignol – New Amsterdam	12.5	0.24
+New Amsterdam – Corriverton	74.2	1.18
+TOTAL	322.0 km	9.52 hours
+
+Final Answer
+322.0 km
+Shortest total distance
+
+9.52 hrs
+Total travel time
+
+Important: The Anna Regina–Parika road includes a ferry crossing, and its 5.01 hours is included in the total travel time.  |
 
 #### Instance 3
+| Model and Version | Exact Prompt | Full Response |
+|ChatGPT-6 |Here is a road network in Guyana. Every road is two-way. Each line gives a road, its length in km, its 
+travel time in hours, and whether it includes a ferry crossing.
+Georgetown - Ogle: 7.0 km, 0.21 hours
+Ogle - Mahaica: 33.0 km, 0.68 hours
+Mahaica - Rosignol: 65.6 km, 1.05 hours
+Rosignol - New Amsterdam: 12.5 km, 0.24 hours
+New Amsterdam - Corriverton: 74.2 km, 1.18 hours
+Georgetown - Diamond: 13.0 km, 0.28 hours
+Diamond - Soesdyke: 21.1 km, 0.39 hours
+Soesdyke - Timehri: 8.5 km, 0.23 hours
+Soesdyke - Linden: 75.3 km, 1.05 hours
+Georgetown - Vreed en Hoop: 15.5 km, 0.26 hours
+Vreed en Hoop - Parika: 30.9 km, 0.48 hours
+Parika - Anna Regina: 58.1 km, 5.01 hours (ferry)
+Anna Regina - Charity: 25.2 km, 0.41 hours
+Linden - Ituni: 65.8 km, 1.67 hours
+Ituni - Kwakwani: 41.6 km, 1.17 hours (ferry)
+Linden - Kurupukari: 226.8 km, 5.66 hours
+Kurupukari - Annai: 102.5 km, 2.71 hours (ferry)
+Annai - Lethem: 116.9 km, 2.96 hours
+Linden - Mahdia: 195.5 km, 5.00 hours (ferry)
+Mahdia - Bartica: 265.8 km, 6.90 hours (ferry)
+Parika - Bartica: 235.2 km, 4.53 hours (ferry)
+Ogle - Diamond: 14.5 km, 0.36 hours
+Georgetown - Timehri: 43.8 km, 0.87 hours
+Linden - Kwakwani: 107.2 km, 2.83 hours (ferry)
+Mahaica - Soesdyke: 69.1 km, 1.20 hours
+Using ONLY these roads, find the route from Parika → Bartica 
+with the smallest total distance in km. List every town on the route in order and give the total hours.  |The shortest route is the direct road from Parika to Bartica.
+Shortest route
+1. Parika
+2. Bartica
+Total distance: 235.2 km
+
+Total travel time: 4.53 hours (approximately 4 hours, 32 minutes).
+
+Since the direct Parika–Bartica road is shorter than any alternative route through the other listed towns, it is the minimum-distance solution.  |
 
 #### Instance 4 (8-puzzle)
+
+
 
 #### Instance 5 (8-puzzle)
 
@@ -208,10 +382,19 @@ For each instance: model and version, exact prompt, full response.
 
 | Instance | LLM answer valid? | LLM cost | Optimal cost (A*/BFS) | Hallucinations? |
 |---|---|---|---|---|
-| | | | | |
+| 1. Georgetown → Lethem (km) | Yes. Every step is a road in the list, and the total of 555.6 km is correct. | 555.6 km | 555.6 km (A*), so optimal | None |
+| 2. Charity → Corriverton (km, with total hours) | Yes. Every step is a road in the list, and both totals are correct (322.0 km, 9.52 h). | 322.0 km (9.52 h) | 322.0 km (A*, km mode), so optimal. Also matches the hours-optimal 9.5 h from C3.1. | None |
+| 3. Parika → Bartica (km, with total hours) | Yes. The direct ferry road is in the list. | 235.2 km (4.53 h) | 235.2 km (A*, km mode), so optimal. Also matches the hours-optimal 4.5 h from C3.1. | None |
 
 ### D3. Reflection (200–300 words)
 
+A* search guarantees a few things that an LLM cant. Because with a correct problem formulation and an
+good heuristic, A* is complete (it finds a route whenever one exists), sound (every road it returns
+exists because it can only follow edges that getSuccessors), and it is optimal because no cheaper route
+exists. It is also deterministic and auditable because the same input always gives the same outputyou can trace the fringe to show exactly why. on the other hand an LLM produces text that is likely to look like a solution but it has no
+built-in check that a road exists, that the moves are legal, or that a cheaper answer was ruled out. It can
+be wrong and not be able to tell when it is. I would still prefer an LLM when the problem isn't technical or important such as plan  weekend trip from Georgetown to Lethem that avoids night driving and passes through x town as they are at explaining a route, at handling
+messy input, and at giving a quick, rough answer when optimality doesn't matter. But when precision is necessary such as rout planning in evacuations of emergency services, a search algorithm is the better choice. 
 ---
 
 ## Generative AI Log
@@ -239,3 +422,7 @@ List every use of generative AI for this homework, excluding the Part D experime
 | Claude Code (Claude Opus 5.5) | 2026-11-29: Asked why Q9 scores 0/4. | **Debugging** Claude ran the Q9 tests individually and explained that Q9 is all-or-nothing (4 points only if every test passes) and that the greedy tests call `straightLineHeuristic`, which still had `util.raiseNotDefined()`. It pointed out four bugs: `getSuccessors` puts the current `state` as the successor instead of the neighbor, and uses km for both cost modes; the `if road is None` check and the cost update in `getCostOfActions` are indented inside the inner loop, so it returns 999999; and `greedySearch` uses the step cost as the priority instead of the heuristic, with no set of expanded states.|
 | Claude Code (Claude Opus 5.5) | 2026-11-29: Asked Claude to fix the bugs it found in `GuyanaRouteProblem` and `greedySearch`. | **Code (Claude modified my code)** In `guyanaRoutes.py`, Claude changed `GuyanaRouteProblem.getSuccessors` to return `(neighbor, neighbor, stepCost)` instead of `(state, neighbor, stepCost)` and to use `hours` as the step cost in hours mode. It dedented the `if road is None` check and the cost/town update in `getCostOfActions` out of the inner loop. In `greedySearch` it changed the priority from `stepCost` to `heuristic(nextState, problem)` and added a set of expanded states (skip a state that was already expanded and don't push expanded successors). The greedy tests still need `straightLineHeuristic` which is not yet implemented.|
 | Claude Code (Claude Opus 5.5) | 2026-11-29: Asked Claude to implement `straightLineHeuristic` | **Code (Claude wrote code)** claude implemented the full `straightLineHeuristic` used in guyanaroutes.py|
+| Claude Code (Claude Opus 5.5) | 2026-11-30: Asked Claude to put my C3 experiment output into the C3.1 results table. | **Writing (formatting)** Claude copied the terminal output of my two `guyanaRoutes.py` runs (Georgetown → Lethem in km, Charity → Corriverton in hours) into the C3.1 table, one row per algorithm per query, and explained which column each value goes in. All numbers come from my runs.|
+| Claude Code (Claude Opus 5.5) | 2026-11-30: Asked Claude to add more C3 experiment output to the C3.1 results table. | **Writing (formatting)** Claude added my Georgetown → Lethem (hours) and Parika → Bartica (hours) runs to the C3.1 table, one row per algorithm. It left out my repeat Georgetown → Lethem (km) run because those rows were already in the table, and the "Bartika" run that failed on the misspelled town name. All numbers come from my runs.|
+| Claude Code (Claude Opus 5.5) | 2026-11-30: Asked Claude to explain what Part D requires. | **Conceptual explanation** Claude broke Part D into steps: choosing three Part C queries and two 8-puzzles from `eightpuzzle.py`, giving each to an LLM with the same information the algorithm had, recording the model, prompt and full response, checking each answer for validity and optimality against my A*/BFS results, and writing the 200–300 word reflection. It also suggested a prompt structure.|
+| Claude Code (Claude Opus 5.5) | 2026-11-30: Asked Claude to fill in the D2 evaluation table from my LLM transcripts for instances 1–3. | **Writing (evaluation)** Claude checked each ChatGPT answer against the road data (every step is a real road, and it recalculated the km and hours totals) and ran `guyanaRoutes.py` in km mode for Charity → Corriverton and Parika → Bartica to get the optimal km costs, because those prompts asked for shortest distance. It then filled in the D2 table: all three answers were valid and optimal with no hallucinations.|
