@@ -65,6 +65,10 @@ The schedule may be adjusted as the course proceeds; changes will be announced b
 
 Grades: A 80-100, B 70-79, C 60-69, F below 60. Assignments are submitted as pull requests to this repository by 11:59 PM Guyana time on the due date.
 
+## Course project
+
+The project is done in groups and is worth 40% of the grade. See [projects/](projects/README.md) for the format, milestones, and rubric, as well as eight suggested project proposals. Groups may also propose their own project for approval by **Thursday 31 December 2026**.
+
 ## Generative AI policy
 
 Generative AI may be used as a collaborator and must be acknowledged. You are responsible for everything you submit; copying output you do not understand is an academic violation.
