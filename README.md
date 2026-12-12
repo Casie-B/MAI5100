@@ -41,7 +41,7 @@ The schedule may be adjusted as the course proceeds; changes will be announced b
 | 3 | Nov 21 | Informed search: heuristics, A* | [Slides](lectures/week03/) |
 | 4 | Nov 28 | Constraint satisfaction problems; local search | [Slides](lectures/week04/) |
 | 5 | Dec 5 | Adversarial search; expectimax and utilities | [Slides](lectures/week05/) |
-| 6 | Dec 12 | MDPs; reinforcement learning | |
+| 6 | Dec 12 | Course project; MDPs; reinforcement learning | [Slides](lectures/week06/) |
 | 7 | Dec 19 | Midterm / review | |
 | | Dec 26 | *No class (holiday)* | |
 | | Jan 2 | *No class (holiday)* | |
