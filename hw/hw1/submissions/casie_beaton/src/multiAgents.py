@@ -75,7 +75,74 @@ class ReflexAgent(Agent):
         newScaredTimes = [ghostState.scaredTimer for ghostState in newGhostStates]
 
         "*** YOUR CODE HERE ***"
-        return successorGameState.getScore()
+        #base score already includes +10 per food eaten and -1 per move
+        score = successorGameState.getScore()
+
+        #get distance to closest food and add a bonus for being closer to food
+        foodList = newFood.asList()      #(x, y) of every food pellet left
+        closestFood = None
+        foodBonus = 0
+        if foodList:                     
+            closestFood = min(manhattanDistance(newPos, food) for food in foodList) #if empty when the last pellet is eaten then min would crash
+            foodBonus = 1.0 / closestFood    #closer food means bigger bonus
+
+        total = score + foodBonus
+
+        #for debugging
+        #print(f"{action:<6} pos={newPos} score={score} closestFood={closestFood} "
+        #    f"foodBonus={foodBonus:.2f} total={total:.2f}")
+
+        #get distance to closest ghost and add a penalty for being closer to ghosts
+        closestGhost = float('inf')
+        ghostPenalty = 0
+        if newGhostStates:                   
+            for ghost in (newGhostStates):
+                ghostDistance = manhattanDistance(newPos, ghost.getPosition())
+                if ghostDistance < closestGhost:
+                    closestGhost = ghostDistance
+            if closestGhost <= 1:            #then the ghost could catch us on its next move
+                ghostPenalty = 500           #if it does the penalty is high as an incentive to avoid this state at all costs
+
+        total = score + foodBonus - ghostPenalty 
+
+        #for debugging
+        #print(f"{action:<6} pos={newPos} score={score} foodBonus={foodBonus:.2f} "
+        #    f"closestGhost={closestGhost} ghostPenalty={ghostPenalty:.2f} total={total:.2f}")
+        
+        #get distance to each ghost. chase it if it's scared but avoid it if it isn't
+        closestGhost = float('inf') #closest dangerous ghost (not scared)
+        ghostPenalty = 0
+        scaredBonus = 0
+        for ghost in newGhostStates:
+            ghostDistance = manhattanDistance(newPos, ghost.getPosition())
+            if ghost.scaredTimer > ghostDistance:      #scared long enough for us to reach it
+                scaredBonus += 100 / ghostDistance     #closer scared ghost means bigger bonus
+            elif ghostDistance < closestGhost:         #not scared
+                closestGhost = ghostDistance
+        if closestGhost <= 1: #the ghost could catch us on its next move
+            ghostPenalty = 500
+
+        total = score + foodBonus + scaredBonus - ghostPenalty
+
+        #for debugging
+        #print(f"{action:<6} pos={newPos} score={score} foodBonus={foodBonus:.2f} "
+        #      f"closestGhost={closestGhost} ghostPenalty={ghostPenalty:.2f} "
+        #      f"scaredBonus={scaredBonus:.2f} total={total:.2f}")
+
+        #standing still
+        stopPenalty = 0 #standing still is a bad idea so add a penalty for it
+        if action == Directions.STOP:
+            stopPenalty = 5
+
+        total = score + foodBonus + scaredBonus - ghostPenalty - stopPenalty
+
+        #for debugging
+        #print(f"{action:<6} pos={newPos} score={score} foodBonus={foodBonus:.2f} "
+        #      f"closestGhost={closestGhost} ghostPenalty={ghostPenalty:.2f} "
+        #      f"scaredBonus={scaredBonus:.2f} stopPenalty={stopPenalty} total={total:.2f}")
+
+        
+        return total
 
 def scoreEvaluationFunction(currentGameState: GameState):
     """
@@ -136,7 +203,25 @@ class MinimaxAgent(MultiAgentSearchAgent):
         Returns whether or not the game state is a losing state
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        numAgents = gameState.getNumAgents()
+
+        def value(state, agent, depth):
+            if state.isWin() or state.isLose() or depth == self.depth:
+                return self.evaluationFunction(state)
+            actions = state.getLegalActions(agent)
+            if not actions:
+                return self.evaluationFunction(state)
+            nextAgent = (agent + 1) % numAgents
+            nextDepth = depth + 1 if nextAgent == 0 else depth   #one ply means everyone moves once
+            vals = [value(state.generateSuccessor(agent, a), nextAgent, nextDepth) for a in actions]
+            return max(vals) if agent == 0 else min(vals)
+
+        best, bestAction = float('-inf'), None
+        for a in gameState.getLegalActions(0):
+            v = value(gameState.generateSuccessor(0, a), 1 % numAgents, 1 if numAgents == 1 else 0)
+            if v > best:
+                best, bestAction = v, a
+        return bestAction
 
 class AlphaBetaAgent(MultiAgentSearchAgent):
     """
@@ -148,7 +233,41 @@ class AlphaBetaAgent(MultiAgentSearchAgent):
         Returns the minimax action using self.depth and self.evaluationFunction
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        numAgents = gameState.getNumAgents()
+
+        def value(state, agent, depth, alpha, beta):
+            if state.isWin() or state.isLose() or depth == self.depth:
+                return self.evaluationFunction(state)
+            actions = state.getLegalActions(agent)
+            if not actions:
+                return self.evaluationFunction(state)
+            nextAgent = (agent + 1) % numAgents
+            nextDepth = depth + 1 if nextAgent == 0 else depth
+            if agent == 0:                                   #MAX
+                v = float('-inf')
+                for a in actions:
+                    v = max(v, value(state.generateSuccessor(agent, a), nextAgent, nextDepth, alpha, beta))
+                    if v > beta:                             #strict si it never prune on equality
+                        return v
+                    alpha = max(alpha, v)
+                return v
+            v = float('inf')                                 #MIN (each ghost)
+            for a in actions:
+                v = min(v, value(state.generateSuccessor(agent, a), nextAgent, nextDepth, alpha, beta))
+                if v < alpha:
+                    return v
+                beta = min(beta, v)
+            return v
+
+        #the root is a MAX node so update alpha between children so later ones can be pruned.
+        alpha, beta = float('-inf'), float('inf')
+        best, bestAction = float('-inf'), None
+        for a in gameState.getLegalActions(0):
+            v = value(gameState.generateSuccessor(0, a), 1 % numAgents, 1 if numAgents == 1 else 0, alpha, beta)
+            if v > best:
+                best, bestAction = v, a
+            alpha = max(alpha, best)
+        return bestAction
 
 class ExpectimaxAgent(MultiAgentSearchAgent):
     """
@@ -163,7 +282,27 @@ class ExpectimaxAgent(MultiAgentSearchAgent):
         legal moves.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        numAgents = gameState.getNumAgents()
+
+        def value(state, agent, depth):
+            if state.isWin() or state.isLose() or depth == self.depth:
+                return self.evaluationFunction(state)
+            actions = state.getLegalActions(agent)
+            if not actions:
+                return self.evaluationFunction(state)
+            nextAgent = (agent + 1) % numAgents
+            nextDepth = depth + 1 if nextAgent == 0 else depth
+            vals = [value(state.generateSuccessor(agent, a), nextAgent, nextDepth) for a in actions]
+            if agent == 0:
+                return max(vals)
+            return sum(vals) / len(vals)        #chance node (ghosts) return the average of all children
+
+        best, bestAction = float('-inf'), None
+        for a in gameState.getLegalActions(0):
+            v = value(gameState.generateSuccessor(0, a), 1 % numAgents, 1 if numAgents == 1 else 0)
+            if v > best:
+                best, bestAction = v, a
+        return bestAction
 
 def betterEvaluationFunction(currentGameState: GameState):
     """
@@ -173,7 +312,27 @@ def betterEvaluationFunction(currentGameState: GameState):
     DESCRIPTION: <write something here so we know what you did>
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    if currentGameState.isWin():
+        return 1e6 + currentGameState.getScore()
+    if currentGameState.isLose():
+        return -1e6 + currentGameState.getScore()
+    pos = currentGameState.getPacmanPosition()
+    food = currentGameState.getFood().asList()
+    capsules = currentGameState.getCapsules()
+    score = currentGameState.getScore()
+
+    if food:
+        score += 10.0 / (min(manhattanDistance(pos, f) for f in food) + 1)
+    score -= 4 * len(food)
+    score -= 20 * len(capsules)
+
+    for ghost in currentGameState.getGhostStates():
+        d = manhattanDistance(pos, ghost.getPosition())
+        if ghost.scaredTimer > d:
+            score += 200.0 / (d + 1)
+        elif ghost.scaredTimer == 0 and d <= 1:
+            score -= 500
+    return score
 
 # Abbreviation
 better = betterEvaluationFunction
