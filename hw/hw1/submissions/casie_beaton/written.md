@@ -66,9 +66,14 @@ Method, and back-to-back count before and after on `ug_medium`:
 ### D1. Arc consistency by hand
 
 1. Constraint graph:
+   ![Hand-drawn constraint graph of Guyana's ten regions](images/Arc_consistency_graph.jpeg)
+
 2. AC-3 trace (queue and domain reductions, in order):
-3. What AC-3 alone tells you:
-4. Why two colours are impossible:
+   ![Hand-written AC-3 trace](images/AC_3_hand_trace.jpeg)
+
+3. What AC-3 alone tells you: it never empties a domain, so the problem is not ruled out. Every domain ends as a single value and that set of values satisfies every edge. So AC-3 alone solves the problem and no search is needed. Beacuse each step leaves some region next to two regions of different colours which forces its third colour and this chain reaches the whole map. 
+
+4. Why two colours are impossible: the Guyana graph contains triangles for example R4–R5–R10 (Demerara-Mahaica, Mahaica-Berbice and Upper Demerara-Berbice all border each other). Since the three regions of a triangle must all be different colours, at least 3 colours are needed.
 
 ### D2. Backtracking with forward checking (R&N 6.8, adapted)
 
@@ -86,9 +91,18 @@ Final colouring:
 ### D4. Game trees
 
 1. Root value, action, and leaves not evaluated:
-2. Expectimax root value and action; why Pacman might prefer expectimax:
-3. Non-zero-sum games:
+   ![Hand-drawn constraint graph of Guyana's ten regions](images/Alpha_beta_hand_draw.jpeg)
 
+2. Expectimax root value and action; 
+   ![Hand-drawn constraint graph of Guyana's ten regions](images/expectimax_vs_minimax.jpeg)
+
+
+    Why Pacman might prefer expectimax: pacman might prefer expectimax because the real ghosts move randomly, while minimax always assumes the worst.
+
+3. Non-zero-sum games:
+Alpha-beta cannot prune because it relies on one player's gain being the other's loss, so a limit on one
+score also limits the other. With separate utility functions that link is gone so a skipped branch might be good for
+both players.
 ---
 
 ## Generative AI Log
@@ -103,3 +117,7 @@ Final colouring:
 | Claude Code (Claude Opus 5.5), 2026-12-15 | Asked it to check and vet my updated `buildCSP` in `timetable.py` (the GPT 6 suggestion above) and `written.md`. | It reviewed the code, ran the autograder (q9 8/8) and the three Part C experiments, and tested the course ordering on 40 shuffled versions each of `ug_small` and `ug_medium`, where it did better than Claude's earlier room-by-room suggestion. It confirmed the explanation of the tied degree heuristic, pointed out that min-conflicts can still get stuck on `ug_medium`, and listed what is unfinished in `written.md`. |
 | Claude Code (Claude Opus 5.5), 2026-12-17 | Part C: asked why MRV + LCV gives up on `ug_small` but solves `ug_tiny` and `ug_medium`, while q9 still gets full marks from autograder. | It traced the search and explained the cause: without inference the domains never shrink, so LCV scores ignore which slots are already used; on `ug_small` the 9th assignment makes the problem unsolvable and the search never gets back to it within 50,000 assignments. It also noted that q9 has no LCV test.|
 | Claude Code (Claude Opus 5.5), 2026-12-17 | Submission: I had cloned the course repository instead of forking it. Asked how to get my work into a repository on my own GitHub account. | It checked the state of my local repository and gave me the steps and git commands for forking, changing the remotes, committing and pushing. I followed these steps connect to my existing repo form from HW0|
+| Claude Code (Claude Opus 5.5), 2026-12-17 | Part A, q1: asked for a simple explanation of what `ReflexAgent` in `multiAgents.py` does and which parts could be improved. | It explained `getAction` and `evaluationFunction`, ran q1 on the starter code (0/4, 1 win in 10), and suggested features to consider: distance to food, distance to ghosts, scared ghosts and stopping. |
+| Claude Code (Claude Opus 5.5), 2026-12-17 | Part A, q1: asked it to check the closest-food bonus I added to `evaluationFunction` in `multiAgents.py`. | It reviewed the code, ran the autograder (q1 4/4) and played extra games on other layouts and random seeds. It confirmed the food bonus is correct, and suggested adding a ghost penalty and removing the debug print. No code was written. |
+| Claude Code (Claude Opus 5.5), 2026-12-17 | Part A, q1: asked what was going wrong in the closest-ghost penalty I wrote in `evaluationFunction` (`multiAgents.py`). | It found the bug (`closestGhost` starts as `None`, which cannot be compared with a number), suggested starting it at `float('inf')`, and pointed out that scared ghosts are still penalised. I applied this change and it worked |
+| Claude Code (Claude Opus 5.5), 2026-12-19 | Part D, D1: asked how to insert photos of my hand-drawn constraint graph and AC-3 trace into `written.md`. | It explained where to save the images and the Markdown syntax for showing them. Formatting help only. |
