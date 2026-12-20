@@ -10,6 +10,281 @@
 Paste the "Provisional grades" block from `python autograder.py --no-graphics`:
 
 ```
+Starting on 12-19 at 20:10:16
+
+Question q1
+===========
+
+Pacman emerges victorious! Score: 1238
+Pacman emerges victorious! Score: 1244
+Pacman emerges victorious! Score: 1239
+Pacman emerges victorious! Score: 1235
+Pacman emerges victorious! Score: 1233
+Pacman emerges victorious! Score: 1241
+Pacman emerges victorious! Score: 1246
+Pacman emerges victorious! Score: 1242
+Pacman emerges victorious! Score: 1239
+Pacman emerges victorious! Score: 1242
+Average Score: 1239.9
+Scores:        1238.0, 1244.0, 1239.0, 1235.0, 1233.0, 1241.0, 1246.0, 1242.0, 1239.0, 1242.0
+Win Rate:      10/10 (1.00)
+Record:        Win, Win, Win, Win, Win, Win, Win, Win, Win, Win
+*** PASS: test_cases\q1\grade-agent.test (4 of 4 points)
+***     1239.9 average score (2 of 2 points)
+***         Grading scheme:
+***          < 500:  0 points
+***         >= 500:  1 points
+***         >= 1000:  2 points
+***     10 games not timed out (0 of 0 points)
+***         Grading scheme:
+***          < 10:  fail
+***         >= 10:  0 points
+***     10 wins (2 of 2 points)
+***         Grading scheme:
+***          < 1:  fail
+***         >= 1:  0 points
+***         >= 5:  1 points
+***         >= 10:  2 points
+
+### Question q1: 4/4 ###
+
+
+Question q2
+===========
+
+*** PASS: test_cases\q2\0-eval-function-lose-states-1.test
+*** PASS: test_cases\q2\0-eval-function-lose-states-2.test
+*** PASS: test_cases\q2\0-eval-function-win-states-1.test
+*** PASS: test_cases\q2\0-eval-function-win-states-2.test
+*** PASS: test_cases\q2\0-lecture-6-tree.test
+*** PASS: test_cases\q2\0-small-tree.test
+*** PASS: test_cases\q2\1-1-minmax.test
+*** PASS: test_cases\q2\1-2-minmax.test
+*** PASS: test_cases\q2\1-3-minmax.test
+*** PASS: test_cases\q2\1-4-minmax.test
+*** PASS: test_cases\q2\1-5-minmax.test
+*** PASS: test_cases\q2\1-6-minmax.test
+*** PASS: test_cases\q2\1-7-minmax.test
+*** PASS: test_cases\q2\1-8-minmax.test
+*** PASS: test_cases\q2\2-1a-vary-depth.test
+*** PASS: test_cases\q2\2-1b-vary-depth.test
+*** PASS: test_cases\q2\2-2a-vary-depth.test
+*** PASS: test_cases\q2\2-2b-vary-depth.test
+*** PASS: test_cases\q2\2-3a-vary-depth.test
+*** PASS: test_cases\q2\2-3b-vary-depth.test
+*** PASS: test_cases\q2\2-4a-vary-depth.test
+*** PASS: test_cases\q2\2-4b-vary-depth.test
+*** PASS: test_cases\q2\2-one-ghost-3level.test
+*** PASS: test_cases\q2\3-one-ghost-4level.test
+*** PASS: test_cases\q2\4-two-ghosts-3level.test
+*** PASS: test_cases\q2\5-two-ghosts-4level.test
+*** PASS: test_cases\q2\6-tied-root.test
+*** PASS: test_cases\q2\7-1a-check-depth-one-ghost.test
+*** PASS: test_cases\q2\7-1b-check-depth-one-ghost.test
+*** PASS: test_cases\q2\7-1c-check-depth-one-ghost.test
+*** PASS: test_cases\q2\7-2a-check-depth-two-ghosts.test
+*** PASS: test_cases\q2\7-2b-check-depth-two-ghosts.test
+*** PASS: test_cases\q2\7-2c-check-depth-two-ghosts.test
+*** Running MinimaxAgent on smallClassic 1 time(s).
+Pacman died! Score: 84
+Average Score: 84.0
+Scores:        84.0
+Win Rate:      0/1 (0.00)
+Record:        Loss
+*** Finished running MinimaxAgent on smallClassic after 1 seconds.
+*** Won 0 out of 1 games. Average score: 84.000000 ***
+*** PASS: test_cases\q2\8-pacman-game.test
+
+### Question q2: 5/5 ###
+
+
+Question q3
+===========
+
+*** PASS: test_cases\q3\0-eval-function-lose-states-1.test
+*** PASS: test_cases\q3\0-eval-function-lose-states-2.test
+*** PASS: test_cases\q3\0-eval-function-win-states-1.test
+*** PASS: test_cases\q3\0-eval-function-win-states-2.test
+*** PASS: test_cases\q3\0-lecture-6-tree.test
+*** PASS: test_cases\q3\0-small-tree.test
+*** PASS: test_cases\q3\1-1-minmax.test
+*** PASS: test_cases\q3\1-2-minmax.test
+*** PASS: test_cases\q3\1-3-minmax.test
+*** PASS: test_cases\q3\1-4-minmax.test
+*** PASS: test_cases\q3\1-5-minmax.test
+*** PASS: test_cases\q3\1-6-minmax.test
+*** PASS: test_cases\q3\1-7-minmax.test
+*** PASS: test_cases\q3\1-8-minmax.test
+*** PASS: test_cases\q3\2-1a-vary-depth.test
+*** PASS: test_cases\q3\2-1b-vary-depth.test
+*** PASS: test_cases\q3\2-2a-vary-depth.test
+*** PASS: test_cases\q3\2-2b-vary-depth.test
+*** PASS: test_cases\q3\2-3a-vary-depth.test
+*** PASS: test_cases\q3\2-3b-vary-depth.test
+*** PASS: test_cases\q3\2-4a-vary-depth.test
+*** PASS: test_cases\q3\2-4b-vary-depth.test
+*** PASS: test_cases\q3\2-one-ghost-3level.test
+*** PASS: test_cases\q3\3-one-ghost-4level.test
+*** PASS: test_cases\q3\4-two-ghosts-3level.test
+*** PASS: test_cases\q3\5-two-ghosts-4level.test
+*** PASS: test_cases\q3\6-tied-root.test
+*** PASS: test_cases\q3\7-1a-check-depth-one-ghost.test
+*** PASS: test_cases\q3\7-1b-check-depth-one-ghost.test
+*** PASS: test_cases\q3\7-1c-check-depth-one-ghost.test
+*** PASS: test_cases\q3\7-2a-check-depth-two-ghosts.test
+*** PASS: test_cases\q3\7-2b-check-depth-two-ghosts.test
+*** PASS: test_cases\q3\7-2c-check-depth-two-ghosts.test
+*** Running AlphaBetaAgent on smallClassic 1 time(s).
+Pacman died! Score: 84
+Average Score: 84.0
+Scores:        84.0
+Win Rate:      0/1 (0.00)
+Record:        Loss
+*** Finished running AlphaBetaAgent on smallClassic after 1 seconds.
+*** Won 0 out of 1 games. Average score: 84.000000 ***
+*** PASS: test_cases\q3\8-pacman-game.test
+
+### Question q3: 5/5 ###
+
+
+Question q4
+===========
+
+*** PASS: test_cases\q4\0-eval-function-lose-states-1.test
+*** PASS: test_cases\q4\0-eval-function-lose-states-2.test
+*** PASS: test_cases\q4\0-eval-function-win-states-1.test
+*** PASS: test_cases\q4\0-eval-function-win-states-2.test
+*** PASS: test_cases\q4\0-expectimax1.test
+*** PASS: test_cases\q4\1-expectimax2.test
+*** PASS: test_cases\q4\2-one-ghost-3level.test
+*** PASS: test_cases\q4\3-one-ghost-4level.test
+*** PASS: test_cases\q4\4-two-ghosts-3level.test
+*** PASS: test_cases\q4\5-two-ghosts-4level.test
+*** PASS: test_cases\q4\6-1a-check-depth-one-ghost.test
+*** PASS: test_cases\q4\6-1b-check-depth-one-ghost.test
+*** PASS: test_cases\q4\6-1c-check-depth-one-ghost.test
+*** PASS: test_cases\q4\6-2a-check-depth-two-ghosts.test
+*** PASS: test_cases\q4\6-2b-check-depth-two-ghosts.test
+*** PASS: test_cases\q4\6-2c-check-depth-two-ghosts.test
+*** Running ExpectimaxAgent on smallClassic 1 time(s).
+Pacman died! Score: 84
+Average Score: 84.0
+Scores:        84.0
+Win Rate:      0/1 (0.00)
+Record:        Loss
+*** Finished running ExpectimaxAgent on smallClassic after 1 seconds.
+*** Won 0 out of 1 games. Average score: 84.000000 ***
+*** PASS: test_cases\q4\7-pacman-game.test
+
+### Question q4: 5/5 ###
+
+
+Question q5
+===========
+
+Pacman emerges victorious! Score: 1266
+Pacman emerges victorious! Score: 1365
+Pacman emerges victorious! Score: 1168
+Pacman emerges victorious! Score: 1367
+Pacman emerges victorious! Score: 1363
+Pacman emerges victorious! Score: 1357
+Pacman emerges victorious! Score: 1349
+Pacman emerges victorious! Score: 1357
+Pacman emerges victorious! Score: 1355
+Pacman emerges victorious! Score: 1343
+Average Score: 1329.0
+Scores:        1266.0, 1365.0, 1168.0, 1367.0, 1363.0, 1357.0, 1349.0, 1357.0, 1355.0, 1343.0
+Win Rate:      10/10 (1.00)
+Record:        Win, Win, Win, Win, Win, Win, Win, Win, Win, Win
+*** PASS: test_cases\q5\grade-agent.test (6 of 6 points)
+***     1329.0 average score (2 of 2 points)
+***         Grading scheme:
+***          < 500:  0 points
+***         >= 500:  1 points
+***         >= 1000:  2 points
+***     10 games not timed out (1 of 1 points)
+***         Grading scheme:
+***          < 0:  fail
+***         >= 0:  0 points
+***         >= 10:  1 points
+***     10 wins (3 of 3 points)
+***         Grading scheme:
+***          < 1:  fail
+***         >= 1:  1 points
+***         >= 5:  2 points
+***         >= 10:  3 points
+
+### Question q5: 6/6 ###
+
+
+Question q6
+===========
+
+*** PASS: test_cases\q6\1_consistency.test
+*** PASS: test_cases\q6\2_backtrack_map.test (10 assignments, limit 20)
+*** PASS: test_cases\q6\3_backtrack_queens.test (113 assignments, limit 174)
+*** PASS: test_cases\q6\4_unsolvable.test (correctly reports no solution, 12 assignments)
+*** PASS: test_cases\q6\5_mrv.test
+*** PASS: test_cases\q6\6_lcv.test
+*** PASS: test_cases\q6\7_forward.test
+*** PASS: test_cases\q6\8_fc_queens.test (153 assignments, limit 185)
+*** PASS: test_cases\q6\9_fc_sudoku.test (81 assignments, limit 126)
+
+### Question q6: 6/6 ###
+
+
+Question q7
+===========
+
+*** PASS: test_cases\q7\1_revise.test
+*** PASS: test_cases\q7\2_ac3.test
+*** PASS: test_cases\q7\3_mac_sudoku_hard.test (1096 assignments, limit 1101)
+*** PASS: test_cases\q7\4_mac_queens.test (128 assignments, limit 197)
+
+### Question q7: 5/5 ###
+
+
+Question q8
+===========
+
+*** PASS: test_cases\q8\1_mc_queens50.test (133 assignments, limit 404)
+*** PASS: test_cases\q8\2_mc_queens200.test (395 assignments, limit 1190)
+*** PASS: test_cases\q8\3_mc_map.test (66 assignments, limit 335)
+
+### Question q8: 4/4 ###
+
+
+Question q9
+===========
+
+*** PASS: test_cases\q9\1_structure_small.test
+*** PASS: test_cases\q9\2_structure_medium.test
+*** PASS: test_cases\q9\3_tiny.test (feasible timetable, 5 back-to-back exams, 8 assignments)
+*** PASS: test_cases\q9\4_small_fc.test (feasible timetable, 37 back-to-back exams, 20 assignments)
+*** PASS: test_cases\q9\5_medium_mac.test (feasible timetable, 82 back-to-back exams, 28 assignments)
+*** PASS: test_cases\q9\6_medium_minconflicts.test (feasible timetable, 66 back-to-back exams, 344 assignments)
+
+### Question q9: 8/8 ###
+
+
+Finished at 20:10:38
+
+Provisional grades
+==================
+Question q1: 4/4
+Question q2: 5/5
+Question q3: 5/5
+Question q4: 5/5
+Question q5: 6/6
+Question q6: 6/6
+Question q7: 5/5
+Question q8: 4/4
+Question q9: 8/8
+------------------
+Total: 48/48
+
+Your grades are NOT yet registered.  To register your grades, make sure
+to follow your instructor's guidelines to receive credit on your project.
 ```
 
 ---
